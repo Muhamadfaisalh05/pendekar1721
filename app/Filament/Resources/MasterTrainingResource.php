@@ -70,7 +70,7 @@ class MasterTrainingResource extends Resource
                     ->disk('public')
                     ->height(48),
                 Tables\Columns\TextColumn::make('title')
-                    ->searchable(isIndividual: true, isGlobal: false)
+                    ->searchable(isIndividual: false, isGlobal: false)
                     ->sortable(),
                 Tables\Columns\TextColumn::make('description_1')
                     ->label('Deskripsi 1')

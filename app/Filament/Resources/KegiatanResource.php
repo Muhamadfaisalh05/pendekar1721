@@ -54,7 +54,7 @@ class KegiatanResource extends Resource
 
                 Tables\Columns\TextColumn::make('nama')
                     ->label('Uraian Kegiatan')
-                    ->searchable(isIndividual: true, isGlobal: true)
+                    ->searchable(isIndividual: false, isGlobal: true)
                     ->wrap(),
 
                 Tables\Columns\TextColumn::make('evaluasi_count')

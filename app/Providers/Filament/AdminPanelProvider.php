@@ -3,11 +3,9 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Widgets\AdminStatsOverview;
-use App\Filament\Widgets\AksesCepatWidget;
 use App\Filament\Widgets\BinaanPerAngkatanChart;
-use App\Filament\Widgets\KomposisiStatusAkunChart;
-use App\Filament\Widgets\PerluTindakanWidget;
-use App\Filament\Widgets\PertumbuhanAkunChart;
+use App\Filament\Widgets\DataAnakTerbaruWidget;
+use App\Filament\Widgets\PerluTindakanCardWidget;
 use App\Http\Middleware\AuthenticatePanel;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -15,7 +13,7 @@ use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -38,10 +36,18 @@ class AdminPanelProvider extends PanelProvider
             // cepat. Panel Absensi native tidak terpengaruh karena bukan
             // bagian dari panel Filament ini.
             ->spa()
-            ->brandName('PENDEKAR1721 - Admin')
+            ->brandName('PENDEKAR1721')
+            // Token warna & font mengikuti Figma "07 Admin Dashboard · Desktop".
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::hex('#0b3765'),
+                'danger' => Color::hex('#dc2626'),
             ])
+            ->font('Plus Jakarta Sans')
+            ->sidebarWidth('16rem')
+            ->renderHook(
+                PanelsRenderHook::HEAD_END,
+                fn (): string => '<link rel="stylesheet" href="' . asset('css/admin-figma.css') . '?v=5">',
+            )
             ->maxContentWidth('full')
             ->darkMode(false)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
@@ -49,19 +55,12 @@ class AdminPanelProvider extends PanelProvider
             ->pages([
                 Pages\Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 // Urutan tampil diatur oleh `protected static ?int $sort` masing-masing.
-                // Semua widget dashboard bernilai >= 1 supaya kartu sambutan bawaan
-                // Filament (AccountWidget, sort -3) tetap berada di paling atas.
-                AdminStatsOverview::class,
-                BinaanPerAngkatanChart::class,
-                KomposisiStatusAkunChart::class,
-                PertumbuhanAkunChart::class,
-                PerluTindakanWidget::class,
-                AksesCepatWidget::class,
-                Widgets\AccountWidget::class,
-                // Widgets\FilamentInfoWidget::class,
+                AdminStatsOverview::class,          // sort=1  → stat cards (4 kolom)
+                BinaanPerAngkatanChart::class,       // sort=2  → grafik batang (2/3 lebar)
+                PerluTindakanCardWidget::class,      // sort=3  → panel kanan (1/3 lebar)
+                DataAnakTerbaruWidget::class,        // sort=10 → tabel full-width
             ])
             ->middleware([
                 EncryptCookies::class,

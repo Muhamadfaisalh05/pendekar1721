@@ -25,7 +25,12 @@
 </head>
 
 <body class="bg-slate-50 font-sans text-slate-800 min-h-screen flex flex-col antialiased">
+
+    {{-- ════ Page Loader Overlay ════ --}}
+    <x-page-loader />
+
     @yield('body')
 </body>
+
 
 </html>

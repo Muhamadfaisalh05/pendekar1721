@@ -1,4 +1,6 @@
 import './bootstrap';
+import './page-loader';
+
 
 // Alpine.js is loaded via Filament/Livewire
 // Additional smooth scroll and sticky header effects

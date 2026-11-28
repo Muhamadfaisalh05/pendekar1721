@@ -296,7 +296,7 @@ class UserResource extends Resource
             ->defaultSort('name')
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->searchable(isIndividual: true, isGlobal: false)
+                    ->searchable(isIndividual: false, isGlobal: false)
                     ->sortable(),
                 Tables\Columns\TextColumn::make('user_type')
                     ->label('Jenis User')

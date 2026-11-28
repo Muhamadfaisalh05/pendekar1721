@@ -25,8 +25,8 @@ class BinaanPerAngkatanChart extends ChartWidget
 
     protected static string $color = 'warning';
 
-    // Grafik batang memakai lebar penuh: label angkatan panjang dan mudah dibaca.
-    protected int|string|array $columnSpan = 'full';
+    // Grafik batang menempati 2 dari 3 kolom: berdampingan dengan panel Perlu Tindakan.
+    protected int|string|array $columnSpan = 2;
 
     protected function getType(): string
     {

@@ -7,8 +7,11 @@
     <div class="semarak-card">
         <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <h2 class="flex items-center gap-2 text-xl font-bold text-slate-700">
-                <svg class="h-5 w-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.7" aria-hidden="true">
+
+
+
+                <svg class="h-5 w-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                    aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
@@ -52,7 +55,8 @@
                 </div>
                 <div class="flex flex-wrap gap-3">
                     @foreach ($anakList as $anak)
-                        <label class="flex cursor-pointer items-center gap-2 rounded border border-yellow-200 bg-white px-3 py-1.5 text-sm">
+                        <label
+                            class="flex cursor-pointer items-center gap-2 rounded border border-yellow-200 bg-white px-3 py-1.5 text-sm">
                             <input type="checkbox" data-leave-child="{{ $anak->id }}" class="rounded text-yellow-600">
                             {{ $anak->nama }}
                         </label>
@@ -69,21 +73,24 @@
                         <button type="button" data-accordion
                             class="flex w-full items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-3 text-left transition hover:bg-slate-200">
                             <span class="flex items-center gap-2 font-bold text-slate-700">
-                                <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs text-white">{{ $loop->iteration }}</span>
+                                <span
+                                    class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 text-xs text-white">{{ $loop->iteration }}</span>
                                 {{ $kegiatan->nama }}
                             </span>
                             <span class="flex items-center gap-4">
                                 <span id="status-{{ $kegiatan->id }}"
                                     class="rounded bg-slate-200 px-2 py-0.5 text-xs text-slate-600">Belum disimpan</span>
                                 <svg data-accordion-icon class="h-4 w-4 text-slate-400 transition-transform"
-                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
                                 </svg>
                             </span>
                         </button>
 
                         <div data-accordion-content class="hidden">
-                            <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-sm">
+                            <div
+                                class="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-sm">
                                 <span class="mr-2 font-medium text-slate-600">Set semua anak:</span>
                                 <button type="button" data-bulk="sesuai"
                                     class="rounded border border-green-200 bg-green-100 px-3 py-1.5 text-green-700 hover:bg-green-200">Sesuai</button>

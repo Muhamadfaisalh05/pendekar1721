@@ -128,7 +128,7 @@ class AnakResource extends Resource
                     'id',
                     static::idAnakDenganAlamat($search),
                 ),
-                isIndividual: true,
+                isIndividual: false,
                 isGlobal: true,
             );
 
@@ -148,11 +148,11 @@ class AnakResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('id')
                     ->label('ID')
-                    ->searchable(isIndividual: true)
+                    ->searchable(isIndividual: false)
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('nama')
-                    ->searchable(isIndividual: true, isGlobal: true)
+                    ->searchable(isIndividual: false, isGlobal: true)
                     ->sortable(),
 
                 // Kolom sekunder disembunyikan default agar tabel ringkas dan
@@ -164,7 +164,7 @@ class AnakResource extends Resource
 
                 Tables\Columns\TextColumn::make('asal_daerah')
                     ->label('Asal Daerah')
-                    ->searchable(isIndividual: true)
+                    ->searchable(isIndividual: false)
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 // Alamat KTP dari profil akun klien (hanya bila `users.anak_id`

@@ -42,7 +42,7 @@ class MasterEducationDegreeResource extends Resource
             ->defaultSort('title')
             ->columns([
                 Tables\Columns\TextColumn::make('title')
-                    ->searchable(isIndividual: true, isGlobal: false)
+                    ->searchable(isIndividual: false, isGlobal: false)
                     ->sortable(),
             ])
             ->filters([
